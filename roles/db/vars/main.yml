@@ -1,0 +1,4 @@
+---
+mysql_packages:
+  - mariadb-server
+  - python3-pymysql

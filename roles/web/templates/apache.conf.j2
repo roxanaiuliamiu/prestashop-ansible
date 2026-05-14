@@ -1,0 +1,13 @@
+<VirtualHost *:80>
+    ServerAdmin admin@localhost
+    DocumentRoot {{ prestashop_install_dir }}
+
+    <Directory {{ prestashop_install_dir }}>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/prestashop_error.log
+    CustomLog ${APACHE_LOG_DIR}/prestashop_access.log combined
+</VirtualHost>

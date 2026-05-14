@@ -1,0 +1,73 @@
+---
+- name: Install web packages
+  apt:
+    name: "{{ web_packages }}"
+    state: present
+    update_cache: true
+
+- name: Ensure Apache is started and enabled
+  service:
+    name: apache2
+    state: started
+    enabled: true
+
+- name: Allow port 80 in firewall if UFW is active
+  ufw:
+    rule: allow
+    port: '80'
+    proto: tcp
+  ignore_errors: true
+
+- name: Download PrestaShop archive
+  get_url:
+    url: "https://github.com/PrestaShop/PrestaShop/releases/download/{{ prestashop_version }}/prestashop_{{ prestashop_version }}.zip"
+    dest: /tmp/prestashop.zip
+    mode: '0644'
+
+- name: Create PrestaShop directory
+  file:
+    path: "{{ prestashop_install_dir }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- name: Extract PrestaShop archive
+  unarchive:
+    src: /tmp/prestashop.zip
+    dest: "{{ prestashop_install_dir }}"
+    remote_src: true
+    owner: www-data
+    group: www-data
+
+- name: Deploy Apache site config
+  template:
+    src: apache.conf.j2
+    dest: /etc/apache2/sites-available/prestashop.conf
+  notify: restart apache
+
+- name: Enable PrestaShop site
+  command: a2ensite prestashop.conf
+  notify: restart apache
+  changed_when: true
+
+- name: Disable default Apache site
+  command: a2dissite 000-default.conf
+  notify: restart apache
+  changed_when: true
+
+- name: Enable Apache rewrite module
+  command: a2enmod rewrite
+  notify: restart apache
+  changed_when: true
+
+- name: Set ownership on PrestaShop files
+  file:
+    path: "{{ prestashop_install_dir }}"
+    state: directory
+    recurse: true
+    owner: www-data
+    group: www-data
+
+- name: Flush handlers
+  meta: flush_handlers

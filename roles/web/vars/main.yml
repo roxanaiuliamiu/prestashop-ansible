@@ -1,0 +1,13 @@
+---
+web_packages:
+  - apache2
+  - php
+  - php-mysql
+  - php-xml
+  - php-curl
+  - php-zip
+  - php-gd
+  - php-mbstring
+  - php-intl
+  - unzip
+  - wget

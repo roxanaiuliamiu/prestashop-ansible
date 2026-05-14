@@ -1,0 +1,94 @@
+webserver | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+dbserver | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+
+PLAY [Configure database server] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [dbserver]
+
+TASK [db : Install MariaDB packages] *******************************************
+ok: [dbserver]
+
+TASK [db : Ensure MariaDB is started and enabled] ******************************
+ok: [dbserver]
+
+TASK [db : Allow MariaDB to listen on all interfaces] **************************
+ok: [dbserver]
+
+TASK [db : Install Python MySQL driver] ****************************************
+ok: [dbserver]
+
+TASK [db : Create PrestaShop database] *****************************************
+ok: [dbserver]
+
+TASK [db : Create root user for remote connections] ****************************
+ok: [dbserver]
+
+TASK [db : Allow port 3306 in firewall if UFW is active] ***********************
+ok: [dbserver]
+
+PLAY [Configure web server] ****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [webserver]
+
+TASK [web : Install web packages] **********************************************
+ok: [webserver]
+
+TASK [web : Ensure Apache is started and enabled] ******************************
+ok: [webserver]
+
+TASK [web : Allow port 80 in firewall if UFW is active] ************************
+ok: [webserver]
+
+TASK [web : Download PrestaShop archive] ***************************************
+ok: [webserver]
+
+TASK [web : Create PrestaShop directory] ***************************************
+ok: [webserver]
+
+TASK [web : Extract PrestaShop archive] ****************************************
+changed: [webserver]
+
+TASK [web : Deploy Apache site config] *****************************************
+ok: [webserver]
+
+TASK [web : Enable PrestaShop site] ********************************************
+changed: [webserver]
+
+TASK [web : Disable default Apache site] ***************************************
+changed: [webserver]
+
+TASK [web : Enable Apache rewrite module] **************************************
+changed: [webserver]
+
+TASK [web : Set ownership on PrestaShop files] *********************************
+ok: [webserver]
+
+TASK [web : Flush handlers] ****************************************************
+
+RUNNING HANDLER [web : restart apache] *****************************************
+changed: [webserver]
+
+PLAY RECAP *********************************************************************
+dbserver                   : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+webserver                  : ok=13   changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+HTTP/1.1 200 OK
+Date: Thu, 14 May 2026 18:54:26 GMT
+Server: Apache/2.4.66 (Ubuntu)
+Cache-Control: no-cache, no-store, must-revalidate
+Content-Type: text/html; charset=UTF-8
+

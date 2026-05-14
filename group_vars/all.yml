@@ -1,0 +1,8 @@
+---
+db_name: prestashop
+db_user: root
+db_password: rootpassword
+db_host: 192.168.1.11
+
+prestashop_version: "8.1.5"
+prestashop_install_dir: /var/www/html/prestashop
